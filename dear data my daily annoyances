@@ -1,159 +1,92 @@
-void setup() {
-size(800, 800);}
 
-void draw() {
-background(224, 208, 208);
+// annoyance class
+class Annoyance {
+String date;
+String time;
+String category;
+int level;
+int duration;
+String source;
 
-// The first entry
-// the title
-fill(250, 15 ,15); 
-textSize(26);
-text("My daily annoyances", 30, 45);
+// details
+Annoyance(String entryDate, String entryTime, String entryCategory,
+int entryLevel, int entryDuration, String entrySource) {
+date = entryDate;
+time = entryTime;
+category = entryCategory;
+level = entryLevel;
+duration = entryDuration;
+source = entrySource;
+}
 
-// 1st blue circle - lasted 5 mins 
+// draw one entry
+void display(int x, int y) {
+
+// 1st blue circle - duration
 noFill();
+
+if (duration <= 5) {
 stroke(170, 215, 250);
-strokeWeight(5);
-circle(200, 200, 100);
-
-// 2nd red circle - annoyance level 3
-stroke(230, 100, 100);
-strokeWeight(3);
-circle(200, 200, 75);
-
-//3rd purple circle - routine = category
-stroke(150, 100, 200);
-strokeWeight(10);
-circle(200, 200, 50);
-
-//4th pink circle - reason myself
-noStroke();
-fill(255, 20, 147);
-circle(200, 200, 25);
-
-// Date and time 
-fill(30);
-textSize(14);
-text("12 Oct - 08:10", 150, 275);
-
-// Second entry
-// 1st blue circle - lasted 1 min
-noFill();
-stroke(170, 215, 250);
-strokeWeight(10);
-circle(400, 200, 100);
-
-// 2nd red circle - annoyance level 4
-stroke(230, 100, 100);
-strokeWeight(4);
-circle(400, 200, 75);
-
-//3rd green circle - travel = category
-stroke(60, 170, 80);
-strokeWeight(10);
-circle(400, 200, 50)
-
-//4th blue circle - reason someone else
-noStroke();
-fill(80, 150, 220);
-circle(400, 200, 25);
-
-// Date and time
-fill(30);
-textSize(14);
-text("12 Oct - 09:20", 350, 275);
-
-
-// Third entry
-// 1st blue circle - lasted 10 mins
-noFill();
+}
+else if (duration <= 15) {
 stroke(80, 150, 220);
-strokeWeight(10);
-circle(600, 200, 100);
-
-// 2nd red circle - annoyance level 4
-stroke(230, 100, 100);
-strokeWeight(4);
-circle(600, 200, 75);
-
-//3rd orange circle - technology = category
-stroke(240, 140, 40);
-strokeWeight(10);
-circle(600, 200, 50);
-
-//4th blue circle - reason someone else
-noStroke();
-fill(80, 150, 220);
-circle(600, 200, 25);
-
-// Date and time
-fill(30);
-textSize(14);
-text("14 Oct - 14:30", 550, 275);
-
-// data entry 4
-// 1st blue circle - lasted 30 mins
-noFill();
+}
+else {
 stroke(30, 70, 140);
-strokeWeight(10);
-circle(200, 400, 100);
+}
 
-// 2nd red circle - annoyance level 3
+strokeWeight(5);
+circle(x, y, 80);
+
+// 2nd red circle - annoyance level
 stroke(230, 100, 100);
-strokeWeight(3);
-circle(200, 400, 75);
+strokeWeight(level);
+circle(x, y, 60);
 
-//3rd orange circle - technology = category
-stroke(240, 140, 40);
-strokeWeight(10);
-circle(200, 400, 50);
+// 3rd circle - category
+if (category.equals("Routine")) {
+stroke(150, 100, 200);
+}
 
-//4th pink circle - reason myself
-noStroke();
-fill(255, 20, 147);
-circle(200, 400, 25);
-
-// Date and time
-fill(30);
-textSize(14);
-text("15 Oct - 17:00", 150, 475);
-
-// data entry 5
-// 1st blue circle - lasted 15 mins
-noFill();
-stroke(80, 150, 220);
-strokeWeight(10);
-circle(400, 400, 100);
-
-// 2nd red circle - annoyance level 4
-stroke(230, 100, 100);
-strokeWeight(4);
-circle(400, 400, 75);
-
-//3rd green circle - travel = category
+if (category.equals("Travel")) {
 stroke(60, 170, 80);
+}
+
+if (category.equals("Tech")) {
+stroke(240, 140, 40);
+}
+
+if (category.equals("People")) {
+stroke(230, 190, 40);
+}
+
+if (category.equals("Food")) {
+stroke(150, 95, 60);
+}
+
+if (category.equals("Uni")) {
+stroke(30, 150, 150);
+}
+
 strokeWeight(10);
-circle(400, 400, 50);
+circle(x, y, 40);
 
-//4th blue circle - reason someone else
+// 4th circle - source
 noStroke();
+
+if (source.equals("Myself")) {
+fill(255, 20, 147);
+}
+else {
 fill(80, 150, 220);
-circle(400, 400, 25);
+}
 
-// Date and time
+circle(x, y, 20);
+
+// date and time
 fill(30);
-textSize(14);
-text("17 Oct - 08:30", 350, 475);
-
-
-
-
-
-
-
-
-
-
-  
-
-
+textAlign(CENTER);
+textSize(12);
+text(date + ". " + time, x, y + 52);
+}
+}
