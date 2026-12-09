@@ -51,7 +51,7 @@ circle(400, 200, 75);
 //3rd green circle - travel = category
 stroke(60, 170, 80);
 strokeWeight(10);
-circle(400, 200, 50);
+circle(400, 200, 50)
 
 //4th blue circle - reason someone else
 noStroke();
